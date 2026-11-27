@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    process.env.NEXT_PUBLIC_SITE_URL || "https://anwaromar.pages.dev",
   ),
   icons: { icon: "/favicon.svg" },
   title: {
-    default: "Anwar Omar — Software Engineer",
+    default: "Anwar Omar — AI & Backend Engineer",
     template: "%s — Anwar Omar",
   },
   description:
-    "Software engineer in Lebanon working across backend systems, AI, data engineering, and cybersecurity.",
+    "AI & backend engineer, data engineer, and indie game developer based in Lebanon. Co-founder of Foxvoid Security and creator of Heir of Nothing.",
   openGraph: {
-    title: "Anwar Omar — Software Engineer",
+    title: "Anwar Omar — AI & Backend Engineer",
     description: "Intelligent systems. Thoughtful engineering.",
     type: "website",
     images: [{ url: "/images/anwar-omar.jpeg", width: 1599, height: 1066 }],

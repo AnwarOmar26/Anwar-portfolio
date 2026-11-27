@@ -1,0 +1,59 @@
+﻿{
+    "generator":  "Built-in image_gen tool",
+    "date":  "2026-11-27",
+    "classification":  "Original generated visual-development concepts; not gameplay or finished game assets",
+    "sharedDirection":  "Original secular dark medieval fantasy; charcoal, slate, bronze and ember; painterly 2D / detailed pixel-like texture; no religious imagery, logos or text; consistent with the supplied crown-and-fire teaser.",
+    "assets":  [
+                   {
+                       "name":  "kingdom",
+                       "use":  "Cinematic background and project cover",
+                       "prompt":  "A vast ruined secular medieval kingdom, ancient fortress walls and distant defensive towers, abandoned stone city on ridges, atmospheric grey fog beneath a dramatic charcoal storm sky. Cold graphite, desaturated slate, warm amber embers and tiny firelight, worn bronze. Painterly 2D fantasy illustration with crisp pixel-like texture and cinematic depth. Calm dark space on the left for a website title. No religious imagery, people, text or logos. Concept art, not gameplay."
+                   },
+                   {
+                       "name":  "fallen-heir",
+                       "use":  "Anonymous traveler study; no identity implication",
+                       "prompt":  "A mysterious fallen heir in worn plain medieval armor and a dark weathered cloak stands alone, back three-quarter to viewer, on a ruined secular fortress parapet above a fog-filled valley. Face concealed by angle and shadow. Charcoal stone, slate fog, bronze highlights and restrained orange ember glow. Painterly 2D illustration with pixel-like texture. No invented named identity, religious imagery, modern objects, text or logos. Concept art, not gameplay.",
+                       "publishedAs":  "wanderer"
+                   },
+                   {
+                       "name":  "fractured-time",
+                       "use":  "Archived locally; not published in the current website",
+                       "prompt":  "A deserted secular medieval citadel courtyard fractured by time: suspended fragments of broken arches and masonry, offset architectural silhouettes suggesting earlier and later eras, thin warm amber temporal light in cracks, cold slate fog and charcoal atmosphere. Painterly 2D illustration with detailed pixel-like texture and bronze accents. No clock faces, characters, religious imagery, text, logos or UI. Quiet architectural composition, not a noisy magic explosion. Concept art, not gameplay.",
+                       "published":  false
+                   },
+                   {
+                       "name":  "throne",
+                       "use":  "Betrayal and absence study",
+                       "prompt":  "A deserted secular medieval fortress throne hall: a plain worn stone throne at the far end, a cracked bronze crown on foreground flagstones, quiet warm brazier fire at one side, charcoal pillars, foggy shafts of dim slate light and long shadows. Painterly 2D fantasy illustration with crisp pixel-like texture and restrained amber / bronze details. No people, blood, religious imagery, text or logos. Concept art, not gameplay."
+                   },
+                   {
+                       "name":  "environment",
+                       "use":  "Side-scrolling world study",
+                       "prompt":  "A wide continuous walkable stone fortress ledge across the foreground, abandoned secular medieval towers and ruined ramparts, layered foggy valleys and distant fortified skyline. Crisp detailed pixel-art aesthetic with restrained silhouettes and parallax-ready depth. Charcoal slate and desaturated blue-grey with sparse bronze and orange firelight. No characters, religious imagery, text, logos or UI. Original side-scrolling environment concept, not actual gameplay."
+                   }
+               ],
+    "variants":  [
+                     800,
+                     1600
+                 ],
+    "format":  "WebP",
+    "sourceArtwork":  "output/heir/\u003cname\u003e.png (local originals excluded from Git)",
+    "webAssets":  "public/game/heir-of-nothing/\u003cname\u003e-\u003cwidth\u003e.webp",
+    "teaserPoster":  {
+                         "source":  "Frame at 3 seconds from the user-supplied official teaser",
+                         "file":  "public/game/heir-of-nothing/teaser-poster.webp",
+                         "generated":  false
+                     },
+    "teaser":  {
+                   "source":  "User-supplied Heir of Nothing - Official Teaser.mp4",
+                   "file":  "public/game/heir-of-nothing/official-teaser.mp4",
+                   "durationSeconds":  8.04,
+                   "width":  640,
+                   "height":  360,
+                   "fps":  24,
+                   "videoCodec":  "H.264 High",
+                   "audioCodec":  "AAC LC stereo 48kHz",
+                   "processing":  "Stream copy with MP4 faststart; no re-encoding, footage edits, upscaling, or audio changes"
+               },
+    "websiteRevision":  "2026-11-27: memory-loss-only public premise; original prompts retained as private asset provenance."
+}

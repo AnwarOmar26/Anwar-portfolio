@@ -4,17 +4,12 @@ import {
   ArrowUpRight,
   Github,
   Linkedin,
-  Braces,
-  BrainCircuit,
-  Database,
-  ShieldCheck,
-  Server,
 } from "lucide-react";
 import Header from "@/components/Header";
 import Motion from "@/components/Motion";
-import Visual from "@/components/Visual";
-import { experience, expertise, person, projects } from "@/data/portfolio";
-const skillIcons = [Braces, BrainCircuit, Database, ShieldCheck, Server];
+import { HeroExplorer, WorkShowcase, SkillsExplorer } from "@/components/PortfolioInteractions";
+import HeirExperience from "@/components/HeirExperience";
+import { experience, person, repositoryShowcase } from "@/data/portfolio";
 export default function Home() {
   return (
     <>
@@ -24,7 +19,7 @@ export default function Home() {
           <section className="hero wrap">
             <div className="hero-kicker">
               <span className="status-dot" />
-              Software engineer, based in Lebanon
+              AI & backend engineer, based in Lebanon
               <span className="hero-edition">Personal portfolio / 2026</span>
             </div>
             <div className="hero-heading">
@@ -39,42 +34,7 @@ export default function Home() {
                 </span>
               </h1>
               <div className="hero-aside">
-                <div className="system-diagram" aria-hidden="true">
-                  <svg viewBox="0 0 340 260">
-                    <g fill="none" stroke="currentColor">
-                      <path
-                        className="diagram-orbit"
-                        d="M170 25 300 100 300 180 170 255 40 180 40 100Z"
-                      />
-                      <path d="M40 100 170 175 300 100M170 175V255M170 25V95M40 180 105 142M300 180 235 142" />
-                      <path
-                        className="diagram-inner"
-                        d="M170 65 260 117 260 163 170 215 80 163 80 117Z"
-                      />
-                      <path d="m170 95 65 37-65 38-65-38Z" />
-                    </g>
-                    {[
-                      [170, 25],
-                      [300, 100],
-                      [300, 180],
-                      [170, 255],
-                      [40, 180],
-                      [40, 100],
-                      [170, 132],
-                    ].map(([x, y], i) => (
-                      <circle
-                        key={i}
-                        cx={x}
-                        cy={y}
-                        r={i === 6 ? 7 : 4}
-                        fill="currentColor"
-                      />
-                    ))}
-                  </svg>
-                  <span className="diagram-label label-a">Backend</span>
-                  <span className="diagram-label label-b">Intelligence</span>
-                  <span className="diagram-label label-c">Data</span>
-                </div>
+                <HeroExplorer />
                 <p className="hero-intro">
                   I build intelligent systems, <br />
                   secure applications, and the <br />
@@ -91,7 +51,7 @@ export default function Home() {
               </div>
             </div>
             <div className="hero-foot">
-              <span>Backend, AI & data engineering</span>
+              <span>AI & backend · Data · Indie games</span>
               <a href="#work" className="scroll-link">
                 Scroll to selected work <ArrowDown size={16} />
               </a>
@@ -105,56 +65,7 @@ export default function Home() {
               </div>
             </div>
           </section>
-          <section id="work" className="work wrap">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">Ideas into working systems</p>
-                <h2>
-                  <span className="accent-underline">Selected work
-                    <svg viewBox="0 0 300 14" fill="none" aria-hidden="true"><path d="M3 10C65 2 155 3 215 5C247 6 274 6 297 8" /></svg>
-                  </span><span className="small-count">(06)</span>
-                </h2>
-              </div>
-              <p>
-                A selection of professional work,
-                <br />
-                research, and interface concepts.
-              </p>
-            </div>
-            <div className="project-grid">
-              {projects.map((p, i) => (
-                <article
-                  className={`project project-${i} ${p.color}`}
-                  key={p.slug}
-                >
-                  <a
-                    className="project-image"
-                    href={`/projects/${p.slug}/`}
-                    aria-label={`Read case study: ${p.title}`}
-                  >
-                    <Visual kind={p.visual} />
-                    <span className="project-open">
-                      <ArrowUpRight size={24} />
-                    </span>
-                  </a>
-                  <div className="project-meta">
-                    <span>{p.category}</span>
-                    <span>{p.status}</span>
-                  </div>
-                  <a className="project-title" href={`/projects/${p.slug}/`}>
-                    <h3>{p.title}</h3>
-                    <ArrowUpRight size={24} />
-                  </a>
-                  <p className="project-description">{p.description}</p>
-                  <div className="stack">
-                    {p.stack.slice(0, 4).map((t) => (
-                      <span key={t}>{t}</span>
-                    ))}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
+
           <section id="about" className="about">
             <div className="wrap">
               <div className="about-rule" />
@@ -198,27 +109,30 @@ export default function Home() {
                   <p>
                     Today, I'm a Data Engineer at MAGNOOS and a co-founder of
                     Foxvoid, where I work on security education, interactive
-                    labs, and new learning products.
+                    labs, and new learning products. I also develop Heir of Nothing, an original dark fantasy RPG in Godot.
                   </p>
-                  <div className="about-links">
-                    <a
-                      className="text-link"
-                      href="/cv/anwar-omar-ai.pdf"
-                      download
-                    >
-                      Download AI CV <ArrowDown size={17} />
-                    </a>
-                    <a
-                      className="text-link"
-                      href="/cv/anwar-omar-software.pdf"
-                      download
-                    >
-                      Download software CV <ArrowDown size={17} />
-                    </a>
-                  </div>
                 </div>
               </div>
             </div>
+          </section>
+          <HeirExperience />
+          <section id="work" className="work wrap">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">Ideas into working systems</p>
+                <h2>
+                  <span className="accent-underline">Selected work
+                    <svg viewBox="0 0 300 14" fill="none" aria-hidden="true"><path d="M3 10C65 2 155 3 215 5C247 6 274 6 297 8" /></svg>
+                  </span><span className="small-count">(06)</span>
+                </h2>
+              </div>
+              <p>
+                A selection of professional work,
+                <br />
+                research, and interface concepts.
+              </p>
+            </div>
+            <WorkShowcase />
           </section>
           <section id="experience" className="experience wrap">
             <div className="section-heading">
@@ -277,20 +191,17 @@ export default function Home() {
                   The focus stays on the problem.
                 </p>
               </div>
-              <div className="expertise-list">
-                {expertise.map(([title, ...skills], index) => {
-                  const Icon = skillIcons[index];
-                  return <div className="expertise-row skill-row" key={title}>
-                    <h3><span className="skill-category-icon" aria-hidden="true"><Icon size={21} /></span>{title}</h3>
-                    <p>
-                      {skills.map((s) => (
-                        <span className="skill-chip" key={s}>{s}</span>
-                      ))}
-                    </p>
-                  </div>;
-                })}
-              </div>
+              <SkillsExplorer />
             </div>
+          </section>
+          <section id="github" className="github-showcase wrap">
+            <div className="section-heading"><div><p className="eyebrow">Studies, experiments & source code</p><h2>More from GitHub</h2></div><a className="text-link" href={person.github}>View profile <ArrowUpRight size={18} /></a></div>
+            {repositoryShowcase.map(repo => <article className="repository-entry" key={repo.href}>
+              <div className="repository-symbol" aria-hidden="true"><Github size={38} /></div>
+              <div><p className="eyebrow">{repo.category}</p><h3><a href={repo.href}>{repo.name}<ArrowUpRight size={24} /></a></h3><p>{repo.description}</p><div className="stack">{repo.technologies.map(tool => <span key={tool}>{tool}</span>)}</div></div>
+              <a className="text-link repository-action" href={repo.href}>Read the code <ArrowUpRight size={18} /></a>
+            </article>)}
+            <p className="github-footnote">The Java RMI supervisor–student system is included in <a href="/projects/java-rmi-supervision/">Selected work</a>, with its source repository linked in the case study.</p>
           </section>
           <section className="education wrap" id="education">
             <div>
@@ -348,9 +259,6 @@ export default function Home() {
                   </a>
                   <a href={person.linkedin}>
                     LinkedIn <ArrowUpRight size={16} />
-                  </a>
-                  <a href="/cv/anwar-omar-ai.pdf" download>
-                    Download CV <ArrowDown size={16} />
                   </a>
                 </div>
               </div>

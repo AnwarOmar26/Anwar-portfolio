@@ -25,6 +25,7 @@ for (const page of pages) {
   }
 }
 for (const slug of [
+  "heir-of-nothing",
   "foxvoid-security",
   "agent-orchestration",
   "wireless-iot",
@@ -39,5 +40,5 @@ if (missing.length) {
   process.exitCode = 1;
 } else
   console.log(
-    `PASS: ${pages.length} exported HTML pages; internal links, local assets, and all six case studies exist.`,
+    `PASS: ${pages.length} exported HTML pages; internal links, local assets, and all six engineering case studies and the game page exist.`,
   );

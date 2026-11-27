@@ -45,6 +45,7 @@ export default async function Project({
               <span key={s}>{s}</span>
             ))}
           </div>
+          {p.slug === "java-rmi-supervision" && <a className="text-link" href="https://github.com/AnwarOmar26/Supervisor---Student-Management-System-Java-rmi-">View source on GitHub <ArrowUpRight size={18} /></a>}
           {p.live ? (
             <a href={p.live} className="button primary">
               Visit live website <ArrowUpRight size={18} />

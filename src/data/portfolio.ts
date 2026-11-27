@@ -157,21 +157,21 @@ export const experience = [
     company: "MAGNOOS Information Systems",
     role: "Data Engineer",
     date: "Nov 2026 — Present",
-    text: "Working as a Data Engineer at MAGNOOS Information Systems.",
-    tags: ["Data engineering"],
+    text: "Working in Data Engineering at MAGNOOS Information Systems, with a focus on enterprise data systems, data processing, and integration.",
+    tags: ["Data engineering", "Data processing", "Integration"],
   },
   {
     company: "Foxvoid Academy / Foxvoid Security",
     role: "Co-Founder & Software Engineer",
     date: "Mar 2026 — Present",
-    text: "Building educational platforms, interactive cybersecurity labs, and backend systems. Developing technical courses and contributing to AI-powered security research as Foxvoid expands from education into security.",
+    text: "Co-founding Foxvoid Security and developing its web applications, AI and security software, and cybersecurity learning products. Work spans the original Foxvoid Academy and a newer cybersecurity learning platform with interactive technical labs.",
     tags: ["Software engineering", "Cybersecurity", "Education"],
   },
   {
     company: "UbilityAI",
     role: "AI Engineer",
     date: "Jun 2025 — Feb 2026",
-    text: "Developed backend services for a no-code AI agent orchestration platform. Built custom tools, RAG workflows, LLM integrations, and real-time streaming interactions; improved workflow efficiency and backend reliability.",
+    text: "Developed backend services for a no-code AI agent orchestration platform. Built custom tools, RAG workflows, LLM integrations, and real-time streaming interactions; supported agent workflows and backend reliability.",
     tags: ["Python", "Flask", "CrewAI", "PostgreSQL"],
   },
   {
@@ -182,40 +182,39 @@ export const experience = [
     tags: ["Voice AI", "FastAPI", "LangChain"],
   },
 ];
+
+// Curated from the public GitHub profile and the existing portfolio, reviewed 2026-11-27.
+// Profile-listed tools describe the wider toolkit, not a claim of production experience.
 export const expertise = [
-  [
-    "Backend systems",
-    "Python",
-    "FastAPI",
-    "Flask",
-    "REST APIs",
-    "WebSockets",
-    "pytest",
-  ],
-  [
-    "AI engineering",
-    "LangChain",
-    "LangGraph",
-    "CrewAI",
-    "RAG",
-    "LLM integration",
-    "PyTorch",
-  ],
-  [
-    "Data & databases",
-    "PostgreSQL",
-    "MySQL",
-    "MongoDB",
-    "Redis",
-    "SQL",
-    "Vector databases",
-  ],
-  [
-    "Security",
-    "OWASP Top 10",
-    "Web application security",
-    "AI security",
-    "Prompt injection testing",
-  ],
-  ["Infrastructure", "Docker", "Kubernetes", "Linux", "AWS", "Git"],
+  ["AI engineering", "Python", "PyTorch", "LangChain", "LangGraph", "CrewAI", "RAG & LLM integration"],
+  ["Data engineering", "SQL", "PostgreSQL", "MySQL", "Apache Spark", "Hadoop", "Data processing & integration"],
+  ["Backend & software", "FastAPI", "Flask", "SQLAlchemy", "React / Next.js", "TypeScript", "WebSockets", "pytest"],
+  ["Infrastructure", "Docker", "Kubernetes", "Linux", "AWS"],
+  ["Cybersecurity", "Web application security", "OWASP Top 10", "AI security & prompt injection"],
+  ["Game development", "Godot", "GDScript"],
 ];
+export const skillNotes = [
+  "AI-agent orchestration, retrieval workflows, and LLM integrations at UbilityAI, alongside personal AI implementation studies.",
+  "Current data engineering at MAGNOOS, with a focus on data processing and integration. Apache Spark and Hadoop are also listed in my GitHub toolkit.",
+  "Backend services, real-time integrations, and web applications across professional work and personal projects.",
+  "A concise infrastructure toolkit drawn from my existing portfolio and GitHub profile.",
+  "Application security and AI security through Foxvoid's software and cybersecurity learning work.",
+  "Godot and GDScript for Heir of Nothing, an original game in development.",
+];
+export const repositoryShowcase = [
+  {
+    name: "Transformers Architecture",
+    category: "AI implementation study",
+    description: "An implementation study of Attention Is All You Need, covering self-attention, encoder–decoder architecture, and positional encoding.",
+    technologies: ["Jupyter Notebook", "Transformers", "Self-attention"],
+    href: "https://github.com/AnwarOmar26/Transformers-Architecture",
+  },
+];
+export const game = {
+  title: "Heir of Nothing",
+  tagline: "When memory fades, destiny remains.",
+  description: "A nameless wanderer awakens with no memory of his past. In a world of ancient kingdoms, buried secrets, and uncertain loyalties, every step brings him closer to a truth he may not be ready to face.",
+  pageTagline: "A past forgotten. A world that remembers.",
+  pageDescription: "An original dark fantasy RPG following a nameless wanderer through a world of forgotten histories, ancient kingdoms, and truths waiting to be uncovered.",
+  href: "/projects/heir-of-nothing/",
+};

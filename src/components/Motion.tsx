@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -123,10 +123,16 @@ export default function Motion({ children }: { children: React.ReactNode }) {
         // Native experience disclosures change the height of the page.
         const disclosures = scope.current?.querySelectorAll("details") ?? [];
         const refresh = () => ScrollTrigger.refresh();
+        const skillButtons = scope.current?.querySelectorAll(".skill-category-button") ?? [];
+        let refreshFrame = 0;
+        const refreshSkills = () => { cancelAnimationFrame(refreshFrame); refreshFrame = requestAnimationFrame(refresh); };
+        skillButtons.forEach((button) => button.addEventListener("click", refreshSkills));
         disclosures.forEach((item) => item.addEventListener("toggle", refresh));
         document.fonts.ready.then(() => { if (active) refresh(); });
         return () => {
           active = false;
+          cancelAnimationFrame(refreshFrame);
+          skillButtons.forEach((button) => button.removeEventListener("click", refreshSkills));
           window.removeEventListener("portfolio:hero-ready", bindHeroReplay);
           heroContext.revert();
           disclosures.forEach((item) => item.removeEventListener("toggle", refresh));

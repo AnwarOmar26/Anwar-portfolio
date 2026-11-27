@@ -1943,3 +1943,199 @@ html:focus-within {
 .skill-chip:hover { border-color:var(--accent);background:var(--accent-soft); }
 @media(max-width:760px){.skill-row{padding-block:24px;gap:17px}.skill-category-icon{width:36px;height:36px}.skill-chip{padding:8px 10px;font-size:11px}.skill-row h3{gap:11px}}
 @media(prefers-reduced-motion:reduce){.skill-row::after{transform:none!important}.skill-chip,.skill-category-icon{opacity:1!important;transform:none!important;visibility:visible!important}}
+/* Interactive engineering map and project stories. */
+.system-diagram.hero-explorer{width:min(100%,360px);height:auto;margin:0 0 25px}.domain-map{position:relative;height:170px}.domain-map>svg{position:absolute;inset:0;width:100%;height:100%}.domain-wire{stroke:var(--line);stroke-width:1}.domain-signal{stroke:var(--accent);stroke-width:2;stroke-dasharray:150;animation:connection-draw .65s ease-out}.domain-core{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1}
+.domain-node{position:absolute;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:105px;padding:9px 12px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:12px;transition:border-color .2s,color .2s,background .2s,translate .2s}.domain-node>svg{width:18px;height:18px}.domain-node[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}.domain-node:hover{translate:0 -3px}.domain-0{left:0;top:20px}.domain-1{right:0;top:20px}.domain-2{left:0;bottom:20px}.domain-3{right:0;bottom:20px}
+.domain-detail{color:var(--muted);font-size:12px;line-height:1.6;min-height:39px;max-width:38ch}.explorer-hint{display:block;color:var(--accent);font-size:10px;margin-top:8px}@keyframes connection-draw{from{stroke-dashoffset:150}to{stroke-dashoffset:0}}
+.work-showcase{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(35px,6vw,100px);align-items:start}.showcase-stage{position:sticky;top:16vh;padding-top:35px}.showcase-viewport{position:relative;aspect-ratio:1.5;border:1px solid var(--line);background:var(--surface);overflow:hidden}.showcase-frame{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(30px) scale(1.025);transition:opacity .55s ease,transform .75s cubic-bezier(.2,.7,.2,1),visibility .55s}.showcase-frame.is-current{opacity:1;visibility:visible;transform:none}.showcase-frame>div{height:100%}.showcase-frame img{width:100%;height:100%;object-fit:cover}.showcase-open{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:50px;height:50px;background:var(--bg);border:1px solid var(--line);transition:background .2s,color .2s}.showcase-open:hover{background:var(--accent);color:var(--accent-ink)}
+.showcase-controls{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;color:var(--muted)}.showcase-controls>div{display:flex}.showcase-controls button{border:0;width:36px;height:44px;display:grid;place-items:center}.showcase-controls button span{width:7px;height:7px;background:var(--line);border-radius:50%;transition:transform .25s,background .25s}.showcase-controls button[aria-pressed="true"] span{background:var(--accent);transform:scale(1.5)}
+.showcase-story{min-height:55vh;display:flex;flex-direction:column;justify-content:center;padding-block:65px;border-top:1px solid var(--line);position:relative;scroll-margin-top:80px}.showcase-story:last-child{border-bottom:1px solid var(--line)}.showcase-story::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .7s}.showcase-story.is-current::before{transform:scaleX(1)}.showcase-story .project-meta{margin-top:0}.showcase-story .project-title h3{font-size:clamp(25px,2.8vw,40px)}.showcase-story .project-description{font-size:14px}.showcase-read{color:var(--accent);margin-top:22px;align-self:flex-start}.showcase-mobile-image{display:none}
+.skills-instruction{color:var(--muted);font-size:12px;margin-bottom:20px}.skill-category-button{display:flex;align-items:center;gap:14px;width:100%;padding:0;text-align:left;border:0;min-height:44px;font:inherit}.skill-toggle{font-size:22px;font-weight:400;margin-left:auto;color:var(--accent);padding-right:5px}.skill-row.is-selected{background:var(--accent-soft)}.skill-projects{grid-column:2;display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;padding:10px 0 3px;font-size:12px}.skill-projects[hidden]{display:none}.skill-projects>span{color:var(--muted)}.skill-projects a{display:inline-flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--accent)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.email-link>svg{transition:translate .25s}.email-link:hover>svg{translate:5px -5px}.skill-chip:hover{translate:0 -3px;border-color:var(--accent);color:var(--ink)}}
+@media(min-width:961px) and (max-height:650px){.showcase-stage{top:5vh}.showcase-viewport{max-height:68vh}}
+@media(max-width:960px){.work-showcase{display:block}.showcase-stage{display:none}.showcase-story{min-height:auto;padding:0 0 45px;margin-bottom:45px;border-top:0}.showcase-story::before{display:none}.showcase-mobile-image{display:block;margin-bottom:24px}.showcase-story .project-title h3{font-size:28px}}
+@media(max-width:760px){.system-diagram.hero-explorer{display:block;width:min(100%,360px);margin-block:0 25px}.hero-aside{max-width:100%}.skill-projects{grid-column:1 / -1}.skill-category-button{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.domain-signal{animation:none}.domain-node,.showcase-frame,.showcase-story::before,.showcase-controls button span,.skill-chip{transition:none}.showcase-frame{transform:none}.domain-node:hover{translate:none}}
+@media (prefers-reduced-motion: reduce) {
+  .hero-line > span, .hero-intro, .hero-actions, .hero-foot, .system-diagram {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+}
+
+/* Copper button treatment supplied by Anwar. Theme tokens stay unchanged. */
+[data-theme="dark"] .button.primary {
+  background: #a95530;
+  color: #fff7f0;
+  border: 1px solid #dfa47d;
+  box-shadow: 4px 4px 0 var(--bg), 5px 5px 0 #715744;
+  font-weight: 600;
+}
+[data-theme="dark"] .button.primary:hover {
+  background: #b8633c;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--bg), 7px 7px 0 #987051;
+}
+[data-theme="dark"] .button.primary:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--bg), 2px 2px 0 #715744;
+}
+/* Heir of Nothing retains its own atmosphere in both portfolio themes. */
+.heir-experience {
+  --heir-ink: #f5eee3;
+  --heir-muted: #d2c7b5;
+  position: relative;
+  isolation: isolate;
+  background: #111619;
+  color: var(--heir-ink);
+  overflow: clip;
+  min-height: 900px;
+}
+.heir-backdrop, .heir-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.heir-backdrop { inset: -5% 0; }
+.heir-backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: 64% center; }
+.heir-shade { background: linear-gradient(90deg, #0a1016e8 0%, #0a10169c 45%, #0a10161a 100%), linear-gradient(0deg, #0b1016 0%, transparent 55%, #0b101654 100%); }
+.heir-content { padding-block: 38px 28px; }
+.heir-topline { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 25px; border-bottom: 1px solid #b2a18b4d; color: var(--heir-muted); font-size: 12px; }
+.heir-status { display: inline-flex; align-items: center; gap: 9px; }
+.heir-status i { width: 6px; height: 6px; background: #deaa78; border-radius: 50%; }
+.heir-opening { padding-block: 85px 55px; max-width: 750px; }
+.heir-overline { color: #e6b68a; font-size: 12px; margin-bottom: 28px; }
+.heir-title { font-family: Georgia, "Times New Roman", serif; font-size: clamp(70px, 8.8vw, 138px); font-weight: 400; line-height: .89; letter-spacing: -.055em; margin: 0; text-wrap: balance; }
+.heir-title span { color: #d49c69; }
+.heir-tagline { font-size: clamp(16px, 1.55vw, 22px); margin-top: 32px; line-height: 1.6; max-width: 36ch; }
+.heir-intro { color: var(--heir-muted); font-size: 14px; line-height: 1.8; max-width: 49ch; margin-top: 17px; }
+.heir-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 50px; }
+.heir-game-info dl { display: flex; gap: 35px; margin: 0 0 25px; }
+.heir-game-info dt { font-size: 10px; color: #c6bba9; margin-bottom: 8px; }
+.heir-game-info dd { margin: 0; font-size: 13px; }
+.heir-experience .heir-cta { background: #a95530; color: #fff7f0; border: 1px solid #dfa47d; box-shadow: 4px 4px 0 #111619, 5px 5px 0 #715744; font-weight: 600; }
+.heir-return { min-height: 44px; display: inline-flex; align-items: center; gap: 22px; border-bottom: 1px solid #d2b28e; font-size: 13px; }
+.heir-art-credit { font-size: 10px; color: #c1b5a3; padding-top: 35px; }
+.teaser-player { width: 320px; max-width: 100%; flex-shrink: 0; }
+.teaser-launch { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid #b29a7a; color: #fff8ef; background: #111619; text-align: left; }
+.teaser-launch > img { width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform .5s; }
+.teaser-launch:hover > img { transform: scale(1.045); }
+.teaser-play-icon { position: absolute; left: 18px; top: 18px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #d2b28e; background: #111619cc; }
+.teaser-launch-label { padding: 13px 17px; display: block; font-size: 13px; }
+.teaser-launch-label > span { color: #c3b8a6; font-size: 10px; display: block; margin-top: 5px; }
+.teaser-dialog { background: #101517; color: #f5eee3; border: 1px solid #796750; padding: 0; width: min(1080px, calc(100vw - 40px)); max-width: none; max-height: calc(100dvh - 40px); overflow-y: auto; }
+.teaser-dialog::backdrop { background: #030609e8; backdrop-filter: blur(9px); }
+.teaser-modal-bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 12px 20px; border-bottom: 1px solid #4d4438; }
+.teaser-modal-bar h2 { font: 500 14px/1.5 "Portfolio Sans", sans-serif; letter-spacing: 0; }
+.teaser-close { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #6d604e; }
+.teaser-video { display: block; width: 100%; max-height: 65dvh; aspect-ratio: 16/9; background: #000; }
+.teaser-modal-bottom { display: flex; align-items: center; gap: 20px; padding: 15px 20px; flex-wrap: wrap; color: #d5c9b7; font-size: 12px; line-height: 1.6; }
+.teaser-modal-bottom p { flex: 1; min-width: 220px; }
+.teaser-modal-bottom a { text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: flex; align-items: center; }
+.teaser-replay { display: inline-flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #9d8260; min-height: 44px; }
+.skill-projects p.skill-context { flex-basis: 100%; display: block; font-size: 12px; line-height: 1.7; color: var(--muted); max-width: 70ch; margin-bottom: 4px; }
+.github-showcase { padding-block: 110px 20px; }
+.repository-entry { display: grid; grid-template-columns: 80px 1fr auto; gap: 35px; padding-block: 38px; border-block: 1px solid var(--line); }
+.repository-symbol { color: var(--accent); padding-top: 8px; }
+.repository-entry .eyebrow { margin-bottom: 12px; }
+.repository-entry h3 { font-weight: 500; font-size: 28px; letter-spacing: -.04em; }
+.repository-entry h3 a { display: inline-flex; align-items: center; gap: 22px; }
+.repository-entry h3 + p { color: var(--muted); font-size: 14px; line-height: 1.8; max-width: 66ch; margin-top: 15px; }
+.repository-action { align-self: center; color: var(--accent); }
+.github-footnote { color: var(--muted); font-size: 12px; line-height: 1.7; margin-top: 20px; }
+.github-footnote a { text-decoration: underline; text-underline-offset: 3px; }
+.game-page { background: #111619; color: #f5eee3; --bg: #111619; --ink: #f5eee3; --muted: #c7bba9; --line: #4b453c; --accent: #e0ad7c; }
+.game-back { padding-block: 20px; }
+.game-story, .game-development { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; padding-block: 110px; }
+.game-story h2, .game-world h2, .game-time h2, .game-development h2 { font-size: clamp(32px, 3.8vw, 55px); letter-spacing: -.045em; line-height: 1.15; font-weight: 400; }
+.game-story p:not(.eyebrow), .game-world-heading > p, .game-time > p:not(.eyebrow), .game-development p:not(.eyebrow) { font-size: 15px; line-height: 1.85; color: #c7bba9; }
+.game-story p + p { margin-top: 22px; }
+.game-world { background: #191e22; padding-block: 80px; }
+.game-world-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 70px; margin-bottom: 40px; }
+.game-world-heading > p { max-width: 48ch; }
+.game-page figure { margin: 0; }
+.game-world figure img { width: 100%; aspect-ratio: 2; object-fit: cover; }
+.game-page figcaption { display: flex; justify-content: space-between; gap: 20px; font-size: 11px; color: #c7bba9; padding-top: 14px; }
+.game-time { max-width: 820px; text-align: center; padding-block: 110px; }
+.game-time > p:not(.eyebrow) { max-width: 65ch; margin: 26px auto 0; }
+.game-gallery { padding-bottom: 100px; }
+.game-art-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 30px; }
+.game-art-grid figure:last-child { grid-column: 1 / -1; }
+.game-art-grid img { width: 100%; aspect-ratio: 1.5; object-fit: cover; }
+.game-art-grid figure:last-child img { aspect-ratio: 2.2; }
+.game-development { border-top: 1px solid #4b453c; }
+.game-development dl { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 30px; }
+.game-development dt { font-size: 11px; color: #c7bba9; }
+.game-development dd { margin: 8px 0 0; font-size: 14px; }
+.game-closing { border-top: 1px solid #4b453c; padding-block: 60px 90px; }
+.game-closing p { color: #c7bba9; font-size: 13px; margin-bottom: 20px; }
+.game-closing a { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: clamp(24px, 4vw, 52px); letter-spacing: -.045em; }
+@media (max-width: 960px) {
+  .heir-experience { min-height: 820px; }.heir-opening { padding-top: 65px; }.heir-title { font-size: 100px; }
+  .heir-bottom { gap: 30px; }.heir-game-info dl { gap: 25px; }.teaser-player { width: 280px; }
+  .game-story, .game-development { gap: 45px; }.game-world-heading { gap: 35px; }
+  .repository-entry { grid-template-columns: 48px 1fr; gap: 24px; }.repository-action { grid-column: 2; }
+}
+@media (max-width: 760px) {
+  .heir-content { padding-top: 26px; }.heir-experience { min-height: 0; }.heir-topline { flex-wrap: wrap; font-size: 10px; gap: 13px; padding-bottom: 20px; }
+  .heir-opening { padding-block: 60px 35px; }.heir-title { font-size: clamp(66px, 17vw, 100px); }.heir-overline { margin-bottom: 25px; }
+  .heir-tagline { font-size: 17px; margin-top: 28px; }.heir-intro { font-size: 13px; }.heir-bottom { display: block; }.heir-game-info dl { justify-content: space-between; gap: 12px; }
+  .heir-game-info { margin-bottom: 35px; }.heir-game-info .button { width: 100%; }.teaser-player { width: 100%; }.heir-art-credit { line-height: 1.6; padding-top: 20px; }
+  .heir-shade { background: linear-gradient(90deg, #0a1016d9, #0a10164d), linear-gradient(0deg, #0b1016 0%, #0b101630 80%); }.heir-backdrop img { object-position: 62% center; }
+  .teaser-dialog { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }.teaser-modal-bar { padding-inline: 12px; }.teaser-modal-bar h2 { font-size: 12px; }.teaser-modal-bottom { padding: 12px; }
+  .github-showcase { padding-top: 70px; }.repository-entry { grid-template-columns: 1fr; gap: 15px; padding-block: 28px; }.repository-symbol { display: none; }.repository-action { grid-column: 1; }.repository-entry h3 { font-size: 25px; }
+  .game-story, .game-development { grid-template-columns: 1fr; gap: 30px; padding-block: 65px; }.game-world { padding-block: 55px; }.game-world-heading { display: block; }.game-world-heading > p { margin-top: 25px; }.game-world figure img { aspect-ratio: 1.5; }
+  .game-time { padding-block: 70px; }.game-art-grid { grid-template-columns: 1fr; gap: 32px; }.game-art-grid figure:last-child { grid-column: 1; }.game-art-grid figure:last-child img { aspect-ratio: 1.5; }.game-gallery { padding-bottom: 65px; }.game-closing { padding-block: 45px 65px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heir-backdrop, .heir-title, .heir-tagline, .heir-intro { opacity: 1 !important; transform: none !important; }
+  .teaser-launch:hover > img { transform: none; }
+  [data-theme="dark"] .button.primary:hover, [data-theme="dark"] .button.primary:active { transform: none; }
+}
+.teaser-dialog { margin: auto; }
+.game-back { display: flex; }
+
+/* Memory-loss story: one scroll scene, using the existing local artwork. */
+.heir-content { position: relative; z-index: 1; }
+.heir-title span { color: inherit; }
+.heir-title .heir-period { color: #d49c69; }
+.heir-title-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.heir-title-line > span { display: block; }
+.heir-wanderer { position: absolute; z-index: -1; inset: 15% -7% 9% 46%; opacity: .65; pointer-events: none; mask-image: radial-gradient(ellipse at 48% 50%, #000 30%, transparent 73%); }
+.heir-wanderer img { width: 100%; height: 100%; object-fit: cover; object-position: 8% center; }
+.heir-fog { position: absolute; z-index: -1; left: -10%; width: 120%; top: 43%; bottom: 3%; background: radial-gradient(ellipse at 35% 65%, #c0c7c0 0%, transparent 63%), radial-gradient(ellipse at 80% 35%, #adbbbd 0%, transparent 56%); opacity: .14; pointer-events: none; }
+.heir-foreground { position: absolute; z-index: -1; left: 0; bottom: -1px; width: 100%; height: 150px; fill: #0c1218; opacity: .65; pointer-events: none; }
+.heir-atmosphere { position: absolute; z-index: -1; inset: 0; background: #080e15; opacity: .1; pointer-events: none; }
+.heir-home::before, .heir-home::after { content: ""; position: absolute; z-index: 0; left: 0; width: 100%; height: 75px; pointer-events: none; }
+.heir-home::before { top: 0; background: linear-gradient(var(--bg), transparent); }
+.heir-home::after { bottom: 0; background: linear-gradient(transparent, var(--bg)); }
+.heir-home .heir-content { padding-block: 85px 80px; }
+.heir-intro { max-width: 51ch; }
+.teaser-launch-label { background: #a95530; border-top: 1px solid #dfa47d; color: #fff7f0; font-size: 15px; font-weight: 600; }
+.teaser-launch-label > span { color: #f0d9c8; font-weight: 400; }
+.game-story-closing { color: #ecd3b0 !important; padding-top: 12px; border-top: 1px solid #4b453c; font-family: Georgia, serif; font-size: 20px !important; line-height: 1.6 !important; margin-top: 30px !important; }
+.game-world-frame { overflow: hidden; }
+.game-world-image { transform-origin: center; }
+@media (min-width:1024px) {
+  .heir-home .heir-opening { padding-block: 75px 45px; }
+  .heir-home .heir-title { font-size: clamp(88px, 8.8vw, 138px); }
+}
+@media (min-width:761px) and (max-width:1023px) {
+  .heir-wanderer { inset: 23% -12% 20% 38%; opacity: .5; }
+  .heir-home .heir-opening { padding-top: 50px; }
+}
+@media (max-width:760px) {
+  .heir-home .heir-content { padding-block: 65px 65px; }
+  .heir-home::before, .heir-home::after { height: 50px; }
+  .heir-wanderer { inset: 12% -20% 43% 27%; opacity: .5; }
+  .heir-fog, .heir-foreground { display: none; }
+  .heir-opening { padding-block: 45px 30px; }
+  .heir-intro { font-size: 14px; line-height: 1.8; }
+  .heir-game-info dl { gap: 14px; }
+  .heir-game-info dd { font-size: 12px; }
+  .game-story-closing { font-size: 19px !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .heir-title-line > span, .heir-tagline, .heir-intro, .heir-experience .teaser-player { transform: none !important; opacity: 1 !important; clip-path: none !important; visibility: visible !important; }
+  .heir-wanderer { transform: none !important; opacity: .65 !important; }
+  .heir-fog { display: none; }
+  .heir-foreground, .game-chapter h2, .game-copy, .game-chapter figure, .game-world-image { transform: none !important; opacity: 1 !important; }
+  .heir-experience .heir-cta:hover { transform: none; }
+}

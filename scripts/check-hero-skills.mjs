@@ -66,6 +66,27 @@ try{
     console.log(`PASS: skill animation restarts scrolling ${direction}`);
   }
   await screenshot("skills-settled.png");
+  await evaluate("document.querySelector('.domain-1').click()");
+  assert(await evaluate("document.querySelector('.domain-1').getAttribute('aria-pressed')==='true' && document.querySelector('#domain-detail').textContent.includes('Agents')"));
+  await evaluate("document.querySelector('.domain-3').focus()");
+  assert(await evaluate("document.querySelector('.domain-3').getAttribute('aria-pressed')==='true'"));
+  console.log("PASS: hero nodes respond to clicks and keyboard focus");
+  for (const index of [0,2,5,1]) {
+    await evaluate(`document.querySelectorAll('.showcase-story')[${index}].scrollIntoView({behavior:'instant',block:'center'})`);
+    await sleep(180);
+    assert(await evaluate(`document.querySelectorAll('.showcase-frame')[${index}].classList.contains('is-current')`), `Preview did not follow story ${index}`);
+  }
+  await sleep(900); await screenshot("work-interactive-desktop.png");
+  console.log("PASS: project previews follow scrolling down and back up");
+  await evaluate("document.querySelectorAll('.showcase-controls button')[4].click()");
+  await sleep(1200);
+  assert(await evaluate("document.querySelectorAll('.showcase-frame')[4].classList.contains('is-current')"));
+  await evaluate("document.querySelector('.skill-category-button').click()");
+  await sleep(100);
+  assert(await evaluate("document.querySelector('.skill-category-button').getAttribute('aria-expanded')==='true' && !document.querySelector('.skill-projects').hidden && document.querySelectorAll('.skill-projects:not([hidden]) a').length===2"));
+  await evaluate("document.querySelector('.skill-category-button').click()");
+  assert(await evaluate("document.querySelector('.skill-projects').hidden"));
+  console.log("PASS: project navigation and skill disclosures work");
   await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
   await sleep(150);
   assert(await evaluate("Array.from(document.querySelectorAll('.skill-chip')).every(e=>Number(getComputedStyle(e).opacity)===1 && getComputedStyle(e).transform==='none')"));
@@ -74,6 +95,14 @@ try{
   await sleep(150);await evaluate(enterSkills);
   assert(await evaluate("document.documentElement.scrollWidth<=innerWidth && Array.from(document.querySelectorAll('.skill-chip')).every(e=>{const r=e.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth})"));
   await screenshot("skills-mobile.png");
+  await evaluate("window.scrollTo({top:0,behavior:'instant'});document.querySelector('.domain-2').click()");
+  assert(await evaluate("document.querySelector('.domain-2').getAttribute('aria-pressed')==='true' && getComputedStyle(document.querySelector('.hero-explorer')).display!=='none' && document.documentElement.scrollWidth<=innerWidth"));
+  assert(await evaluate("getComputedStyle(document.querySelector('.showcase-stage')).display==='none' && Array.from(document.querySelectorAll('.showcase-mobile-image')).every(e=>getComputedStyle(e).display!=='none')"));
+  await sleep(1300);
+  await screenshot("hero-interactive-mobile.png");
+  assert(await evaluate("Number(getComputedStyle(document.querySelector('.hero-line > span')).opacity)>.99 && getComputedStyle(document.querySelector('.hero-explorer')).visibility==='visible'"));
+  await screenshot("hero-interactive-mobile.png");
+  console.log("PASS: mobile hero controls and vertical project layout remain accessible");
   console.log("PASS: skill chips wrap within the mobile viewport without overflow");
   await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
   await send("Network.setBlockedURLs",{urls:["*/*.js"]});await send("Page.reload",{ignoreCache:true});
